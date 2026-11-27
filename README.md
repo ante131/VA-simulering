@@ -1,0 +1,48 @@
+# VA‑Simulering – Uppvidinge kommun
+
+En offline-app i en enda HTML-fil (`va-simulering.html`) för att **simulera scenarier som kan drabba vatten och avlopp (VA) i Uppvidinge kommun** – och se rekommenderade lösningar. Byggd för övningar och analys, t.ex. sammen med krisledningen.
+
+## Kom igång
+
+1. Ladda ner `va-simulering.html` (eller öppna den rå på GitHub) och dubbelklicka – den öppnas i valfri modern webbläsare (Chrome, Edge, Firefox). Ingen installation eller internetuppkoppling krävs.
+2. Välj ett av de **tio scenarierna** och ställ in **allvarlighetsgrad 1–5** – appen beräknar direkt utfallet.
+3. All data (inställningar, kryssade åtgärder) sparas lokalt i webbläsaren (localStorage). Spara regelbundet med **💾 Spara som HTML‑fil** uppe till höger, eller exportera JSON.
+
+## Scenarier
+
+1. ❄️ Extremt snöfall & storm – elavbrott slår ut vattenverk; samhällen kan stå utan vatten
+2. 🖥️ Cyberattack mot styrsystem (SCADA) – produktionen kan sänkas till 50 %
+3. ☣️ Förorening av vattentäkt / PFAS över gränsvärde (Åseda 6,3 ng/L, Lenhovda 8,8 ng/L mot 4 ng/L från 2026)
+4. 🌵 Torka & lågt grundvatten – alla 8 vattenverk försörjs med grundvatten
+5. ⚡ Stort regionalt elavbrott – även bräddning från reningsverken
+6. 🌧️ Skyfall & översvämning – låglänta pumpstationer/reningsverk, bräddning
+7. 🔧 Stort ledningsbrott i huvudledning – tryckfall, kokvattenrisk
+8. 🚰 Haveri på reningsverk / pumpstation – avloppsstopp och bräddning
+9. 🧪 Kemikaliebrist i beredningen
+10. 🧑‍🤝‍🧑 Personalbortfall i VA-organisationen
+
+## Funktioner
+
+- **Simulering** – per scenario och allvarlighetsgrad: dricksvattenproduktion %, personer utan kommunalt vatten, liter per person och dygn (mot krisminimum 3–5 L enligt MSB/Livsmedelsverket), varaktighet, uppskattad kostnad, påverkade orter (Åseda, Lenhovda, Norrhult‑Klavreström, Alstermo, Älghult m.fl.) och konsekvenser.
+- **Tidslinje** – händelseförlopp dag för dag som kan spelas upp stegvis.
+- **Jämförelse** – alla tio scenarier sida vid sida med staplar.
+- **Rekommenderade lösningar** – per scenario uppdelat på 🛡️ förebyggande, 🚨 akut och 🔁 återställning, med kryssrutor som sparas lokalt (åtgärdslista med progress).
+- **Kommunfakta Uppvidinge** – redigerbara grundvärden: 9 061 invånare (31 dec 2024), ca 75 % bor i tätorter, 8 vattenverk (alla grundvatten i jord/berg; Åseda störst med ca 2 460 anslutna; Älghult/Alsterfors försörjs från Alstermo, Klavreström från Norrhult), 4 avloppsreningsverk + 5 biologiska dammar, >6 000 m³ avlopp/dygn, ca 2 800 avloppsabonnenter. Inklusive anläggningsregister och källor.
+- **Övningssammanställning** – skriv ut eller kopiera sammanställning av valt scenario + kryssade åtgärder.
+
+## Viktigt
+
+Detta är ett **övnings- och analysverktyg**. Alla utfallssiffror är grova uppskattningar för att öva resonemang – inte prognoser eller beslutsunderlag i en verklig kris. Verktyget ersätter inte risk- och sårbarhetsanalysen (RSA) eller VA‑beredskapsplanen.
+
+## Kompletterande verktyg
+
+Scenarierna kopplas till händelseplaner **e1–e8** i systerprojektet [VA‑Beredskapsplan – Beredskapsprogram](https://github.com/ante131/Beredskapsprogram) (`index.html`: checklista, planmall, händelseplaner, kontakter, bibliotek).
+
+## Källor
+
+- [Uppvidinge kommun – Dricksvatten](https://www.uppvidinge.se/bo-bygga-och-miljo/vatten-och-avlopp/dricksvatten.html)
+- [Uppvidinge kommun – Kommunalt avlopp](https://www.uppvidinge.se/391.html)
+- [Uppvidinge kommun – Spara vatten / vatten i kris](https://www.uppvidinge.se/kommun-och-politik/kommunens-organisation/kommunens-krisorganisation/krisberedskap/spara-vatten.html)
+- [Länsstyrelsen Kronoberg – Regional vattenförsörjningsplan](https://www.lansstyrelsen.se/kronoberg/miljo-och-vatten/atgarder-och-verksamheter-i-vatten/regional-vattenforsorjningsplan.html)
+- [Livsmedelsverket – Guide för planering av nödvattenförsörjning](https://www.livsmedelsverket.se/globalassets/publikationsdatabas/handbocker-verktyg/guide_for_planering_av_nodvatten.pdf)
+- [MSB – Handbok i kommunal krisberedskap 2: Dricksvatten](https://rib.msb.se/filer/pdf/29212.pdf)
