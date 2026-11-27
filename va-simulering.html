@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>VA‑Simulering – Uppvidinge kommun</title>
 <style>
 :root{
@@ -90,7 +93,7 @@ footer{max-width:1050px;margin:10px auto 30px;padding:0 20px;color:var(--muted);
 <header>
   <div>
     <h1>VA‑Simulering – Uppvidinge kommun</h1>
-    <div class="sub">Scenariosimulering för vatten &amp; avlopp · välj scenario, ställ in allvarlighet och se utfall, tidslinje och lösningar · offline, data sparas i webbläsaren</div>
+    <div class="sub">Scenariosimulering för vatten &amp; avlopp · välj scenario, ställ in allvarlighet och se utfall, tidslinje och lösningar · offline, data sparas i webbläsaren · <span id="ver"></span></div>
   </div>
   <div class="row-flex no-print">
     <button class="ghost" style="background:#fff;font-weight:600" onclick="sparaApp()">💾 Spara som HTML‑fil (med all data)</button>
@@ -123,6 +126,8 @@ All data lagras endast lokalt i denna webbläsare (localStorage). Spara regelbun
 <script type="application/json" id="app-seed"></script>
 <script>
 "use strict";
+/* Unikt versionsnummer – BUMPA detta vid varje ny version av filen (t.ex. v1.2.20261127-1430), så Chrome-cache inte strular. */
+const APP_VERSION = "v1.1.20261127-0933";
 /* ============================ SCENARIER ============================ */
 const GRAD_NAMN = ["1 · Lindrig","2 · Måttlig","3 · Allvarlig","4 · Svår","5 · Katastrofal"];
 
@@ -361,7 +366,7 @@ function blank(){
   return {fakta:{befolkning:9061, andelAnslutna:75, normalForbrukning:160, nodMin:3, nodMax:5,
                  antalVerk:8, antalARV:4, avloppM3:6000, avloppAbonnenter:2800},
           sim:{}, atgard:{}, aktiv:SCENARIOS[0].id,
-          meta:{kommun:"Uppvidinge kommun", uppdaterad:"", version:"1.0"}};
+          meta:{kommun:"Uppvidinge kommun", uppdaterad:"", version:APP_VERSION}};
 }
 function migrate(d){
   const b = blank();
@@ -597,7 +602,7 @@ function sammanstallningText(s, b, g){
   const klara = atgardKlara(s);
   const mix = losningsMix(s);
   const lines = [
-    "ÖVNINGSSAMMANSTÄLLNING – VA-simulering, " + db.meta.kommun,
+    "ÖVNINGSSAMMANSTÄLLNING – VA-simulering, " + db.meta.kommun + " (" + APP_VERSION + "),",
     "Scenario: " + s.ikon + " " + s.namn + " – allvarlighetsgrad " + g + "/5 (" + GRAD_NAMN[g-1] + ")",
     "",
     "BERÄKNAT UTFALL:",
@@ -837,6 +842,7 @@ function renderOm(){
     <h3 style="margin-top:0">Viktigt</h3>
     <p>Detta är ett <b>övnings- och analysverktyg</b>. Alla utfallssiffror är grova uppskattningar för att öva resonemang – inte prognoser eller beslutsunderlag i en verklig kris. Verktyget ersätter inte risk- och sårbarhetsanalysen (RSA), VA‑beredskapsplanen eller händelseplanerna i <a href="https://github.com/ante131/Beredskapsprogram">VA‑beredskapsappen</a>.</p>
     <p>Appen fungerar helt offline. All data sparas lokalt i webbläsaren (localStorage) – spara regelbundet med ”Spara som HTML‑fil” uppe till höger, eller exportera JSON.</p>
+    <p>Version: <b>${esc(APP_VERSION)}</b>. Varje ny version av filen ska ha ett unikt nummer i <code>APP_VERSION</code> – då syns det direkt i sidhuvudet, webbläsarfliken och här vilken version du har. Filen innehåller också HTTP-meta (<code>no-cache</code>, <code>no-store</code>) som ber Chrome att inte cacha när filen öppnas via en webbserver; ”Spara som HTML‑fil” ger dessutom alltid unika filnamn med datum och klockslag.</p>
   </div>`;
 }
 
@@ -881,6 +887,8 @@ function confirmReset(){
   }
 }
 
+el("ver").textContent = APP_VERSION;
+document.title = document.title + " · " + APP_VERSION;
 show("simulera");
 </script>
 </body>

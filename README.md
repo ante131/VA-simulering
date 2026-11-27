@@ -31,6 +31,12 @@ En offline-app i en enda HTML-fil (`va-simulering.html`) för att **simulera sce
 - **Kommunfakta Uppvidinge** – redigerbara grundvärden: 9 061 invånare (31 dec 2024), ca 75 % bor i tätorter, 8 vattenverk (alla grundvatten i jord/berg; Åseda störst med ca 2 460 anslutna; Älghult/Alsterfors försörjs från Alstermo, Klavreström från Norrhult), 4 avloppsreningsverk + 5 biologiska dammar, >6 000 m³ avlopp/dygn, ca 2 800 avloppsabonnenter. Inklusive anläggningsregister och källor.
 - **Övningssammanställning** – skriv ut eller kopiera sammanställning av valt scenario + kryssade åtgärder.
 
+## Versionering & cache (Chrome)
+
+- Varje ny version av `va-simulering.html` ska ha ett **unikt versionsnummer** i konstanten `APP_VERSION` överst i skriptet (t.ex. `v1.2.20261127-1430`). Bumpa den vid varje ändring. Versionen visas då i sidhuvudet, i webbläsarfliken (titel), på Om-sidan, i JSON-export (`meta.version`) och i övningssammanställningen – så ser du alltid vilken version du kör.
+- Filen innehåller `<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">`, `Pragma: no-cache` och `Expires: 0`, så Chrome inte serverar en gammal cachad kopia när filen öppnas via HTTP/webbserver. Öppnas filen lokalt (dubbelklick) finns ingen cache alls.
+- ”💾 Spara som HTML‑fil” skapar alltid ett **unikt filnamn med datum och klockslag** (t.ex. `va-simulering-Uppvidinge_kommun-2026-11-27_kl09.33.36.html`), så sparade kopior aldrig krockar i cachen.
+
 ## Viktigt
 
 Detta är ett **övnings- och analysverktyg**. Alla utfallssiffror är grova uppskattningar för att öva resonemang – inte prognoser eller beslutsunderlag i en verklig kris. Verktyget ersätter inte risk- och sårbarhetsanalysen (RSA) eller VA‑beredskapsplanen.
