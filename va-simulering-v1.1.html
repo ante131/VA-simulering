@@ -126,8 +126,10 @@ All data lagras endast lokalt i denna webbläsare (localStorage). Spara regelbun
 <script type="application/json" id="app-seed"></script>
 <script>
 "use strict";
-/* Unikt versionsnummer – BUMPA detta vid varje ny version av filen (t.ex. v1.2.20261127-1430), så Chrome-cache inte strular. */
-const APP_VERSION = "v1.1.20261127-0933";
+/* Versionsnummer – sitter även i FILNAMNET (va-simulering-v1.1.html). Bumpa BÅDA vid varje ny version
+   (t.ex. byt till va-simulering-v1.2.html och APP_VERSION = "v1.2") så får varje version en unik URL och
+   Chrome kan inte cacha en gammal fil. Sparade HTML-filer får alltid unika namn med klockslag. */
+const APP_VERSION = "v1.1";
 /* ============================ SCENARIER ============================ */
 const GRAD_NAMN = ["1 · Lindrig","2 · Måttlig","3 · Allvarlig","4 · Svår","5 · Katastrofal"];
 
@@ -877,7 +879,7 @@ function sparaApp(){
   const blob = new Blob(["<!DOCTYPE html>\n" + klona.outerHTML], {type:"text/html;charset=utf-8"});
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "va-simulering-" + (db.meta.kommun||"kommun").replace(/\s+/g,"_") + "-" + tidstampel() + ".html";
+  a.download = "va-simulering-" + APP_VERSION + "-" + (db.meta.kommun||"kommun").replace(/\s+/g,"_") + "-" + tidstampel() + ".html";
   a.click();
   setTimeout(()=>{ try{ URL.revokeObjectURL(a.href); }catch(e){} }, 1000);
 }

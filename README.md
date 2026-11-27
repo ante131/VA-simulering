@@ -1,10 +1,10 @@
 # VA‑Simulering – Uppvidinge kommun
 
-En offline-app i en enda HTML-fil (`va-simulering.html`) för att **simulera scenarier som kan drabba vatten och avlopp (VA) i Uppvidinge kommun** – och se rekommenderade lösningar. Byggd för övningar och analys, t.ex. sammen med krisledningen.
+En offline-app i en enda HTML-fil (`va-simulering-v1.1.html`) för att **simulera scenarier som kan drabba vatten och avlopp (VA) i Uppvidinge kommun** – och se rekommenderade lösningar. Byggd för övningar och analys, t.ex. sammen med krisledningen.
 
 ## Kom igång
 
-1. Ladda ner `va-simulering.html` (eller öppna den rå på GitHub) och dubbelklicka – den öppnas i valfri modern webbläsare (Chrome, Edge, Firefox). Ingen installation eller internetuppkoppling krävs.
+1. Ladda ner `va-simulering-v1.1.html` (eller öppna den rå på GitHub) och dubbelklicka – den öppnas i valfri modern webbläsare (Chrome, Edge, Firefox). Ingen installation eller internetuppkoppling krävs.
 2. Välj ett av de **tio scenarierna** och ställ in **allvarlighetsgrad 1–5** – appen beräknar direkt utfallet.
 3. All data (inställningar, kryssade åtgärder) sparas lokalt i webbläsaren (localStorage). Spara regelbundet med **💾 Spara som HTML‑fil** uppe till höger, eller exportera JSON.
 
@@ -33,9 +33,10 @@ En offline-app i en enda HTML-fil (`va-simulering.html`) för att **simulera sce
 
 ## Versionering & cache (Chrome)
 
-- Varje ny version av `va-simulering.html` ska ha ett **unikt versionsnummer** i konstanten `APP_VERSION` överst i skriptet (t.ex. `v1.2.20261127-1430`). Bumpa den vid varje ändring. Versionen visas då i sidhuvudet, i webbläsarfliken (titel), på Om-sidan, i JSON-export (`meta.version`) och i övningssammanställningen – så ser du alltid vilken version du kör.
-- Filen innehåller `<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">`, `Pragma: no-cache` och `Expires: 0`, så Chrome inte serverar en gammal cachad kopia när filen öppnas via HTTP/webbserver. Öppnas filen lokalt (dubbelklick) finns ingen cache alls.
-- ”💾 Spara som HTML‑fil” skapar alltid ett **unikt filnamn med datum och klockslag** (t.ex. `va-simulering-Uppvidinge_kommun-2026-11-27_kl09.33.36.html`), så sparade kopior aldrig krockar i cachen.
+- **Versionsnumret sitter i filnamnet**: aktuell fil heter `va-simulering-v1.1.html`. Vid varje ny version byter du namn på filen (t.ex. `va-simulering-v1.2.html`) och bumpar samtidigt `APP_VERSION` i filen till samma nummer (`v1.2`). Varje version får då en **egen URL**, så Chrome kan aldrig blanda ihop en gammal cachad fil med en ny – och du ser direkt på filnamnet vilken version du har.
+- `APP_VERSION` visas också i sidhuvudet, webbläsarfliken, på Om-sidan, i JSON-export (`meta.version`) och i övningssammanställningen.
+- Filen innehåller dessutom `<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">`, `Pragma: no-cache` och `Expires: 0` som extra skydd när filen öppnas via HTTP. Öppnas den lokalt (dubbelklick) finns ingen cache.
+- ”💾 Spara som HTML‑fil” skapar alltid ett **unikt filnamn** med version, kommun, datum och klockslag (t.ex. `va-simulering-v1.1-Uppvidinge_kommun-2026-11-27_kl09.33.36.html`).
 
 ## Viktigt
 
