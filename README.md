@@ -26,7 +26,8 @@ En offline-app i en enda HTML-fil (`va-simulering.html`) för att **simulera sce
 - **Simulering** – per scenario och allvarlighetsgrad: dricksvattenproduktion %, personer utan kommunalt vatten, liter per person och dygn (mot krisminimum 3–5 L enligt MSB/Livsmedelsverket), varaktighet, uppskattad kostnad, påverkade orter (Åseda, Lenhovda, Norrhult‑Klavreström, Alstermo, Älghult m.fl.) och konsekvenser.
 - **Tidslinje** – händelseförlopp dag för dag som kan spelas upp stegvis.
 - **Jämförelse** – alla tio scenarier sida vid sida med staplar.
-- **Rekommenderade lösningar** – per scenario uppdelat på 🛡️ förebyggande, 🚨 akut och 🔁 återställning, med kryssrutor som sparas lokalt (åtgärdslista med progress).
+- **Rekommenderade lösningar i olika intensitet** – per scenario uppdelat på 🛡️ förebyggande, 🚨 akut och 🔁 återställning. Varje lösning får en **intensitet 0–3** (ej vald / låg / medel / hög) som sparas lokalt. Varje lösning visar sitt eget förväntade bidrag (”−X % av utfallet”).
+- **Förväntat resultat av lösningen** – i Simulering visas ett jämförelsekort ”utan åtgärder → med åtgärder” för produktion %, personer utan vatten, L/person/dygn, varaktighet och kostnad, givet vald lösningsmix (lindring max 80 %; vikter: förebyggande ×1,0, akut ×1,3, återställning ×0,7). Samma förväntade resultat finns med i övningssammanställningen.
 - **Kommunfakta Uppvidinge** – redigerbara grundvärden: 9 061 invånare (31 dec 2024), ca 75 % bor i tätorter, 8 vattenverk (alla grundvatten i jord/berg; Åseda störst med ca 2 460 anslutna; Älghult/Alsterfors försörjs från Alstermo, Klavreström från Norrhult), 4 avloppsreningsverk + 5 biologiska dammar, >6 000 m³ avlopp/dygn, ca 2 800 avloppsabonnenter. Inklusive anläggningsregister och källor.
 - **Övningssammanställning** – skriv ut eller kopiera sammanställning av valt scenario + kryssade åtgärder.
 
