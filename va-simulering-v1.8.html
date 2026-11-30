@@ -131,10 +131,10 @@ All data lagras endast lokalt i denna webbläsare (localStorage). Spara regelbun
 <script type="application/json" id="app-seed"></script>
 <script>
 "use strict";
-/* Versionsnummer – sitter även i FILNAMNET (va-simulering-v1.7.html). Bumpa BÅDA vid varje ny version
-   (nästa: va-simulering-v1.8.html + APP_VERSION = "v1.8") så får varje version en unik URL och
+/* Versionsnummer – sitter även i FILNAMNET (va-simulering-v1.8.html). Bumpa BÅDA vid varje ny version
+   (nästa: va-simulering-v1.9.html + APP_VERSION = "v1.9") så får varje version en unik URL och
    Chrome kan inte cacha en gammal fil. Sparade HTML-filer får alltid unika namn med klockslag. */
-const APP_VERSION = "v1.7";
+const APP_VERSION = "v1.8";
 /* ============================ SCENARIER ============================ */
 const GRAD_NAMN = ["1 · Lindrig","2 · Måttlig","3 · Allvarlig","4 · Svår","5 · Katastrofal"];
 
@@ -440,6 +440,19 @@ const ORTER_DEF = [
  {id:"landsbygd",  namn:"Landsbygden (enskilda brunnar)", inv:0, verk:"Egen brunn",          reservoar:0,    torn:0,   reservkraft:0, tank:0,    forbr:6}
 ];
 
+const STATUSAR = [["nej","Ej påbörjad"],["planerad","Planerad"],["pagaende","Pågående"],["klar","Klar"]];
+function statusNiva(v){
+  if(v===true) return 3;
+  if(typeof v==="number") return (v>=0 && v<=3) ? v : 0;
+  return {klar:3, pagaende:2, planerad:1, nej:0}[v] || 0;
+}
+function statusText(v){
+  if(v===true) return "klar";
+  if(typeof v==="number") return (STATUSAR[v]||STATUSAR[0])[0];
+  return STATUSAR.some(s=>s[0]===v) ? v : "nej";
+}
+function nivaAv(a, fas, i){ return statusNiva(a[fas] ? a[fas][i] : 0); }
+
 /* ============================ Lagring ============================ */
 const KEY = "va-simulering-uppvidinge-v1";
 let db = load();
@@ -455,6 +468,8 @@ function blank(){
 function migrate(d){
   const b = blank();
   d = Object.assign(b, d||{});
+  if(typeof d.meta!=="object"||!d.meta) d.meta = b.meta;
+  d.meta.version = APP_VERSION; /* alltid aktuell app-version efter inläsning */
   if(typeof d.fakta!=="object"||!d.fakta) d.fakta = b.fakta;
   d.fakta = Object.assign(b.fakta, d.fakta);
   if(typeof d.sim!=="object"||!d.sim) d.sim = {};
@@ -486,9 +501,11 @@ function load(){
     if(s && s.textContent.trim()){ const d = JSON.parse(s.textContent); if(d) inbad = d; }
   }catch(e){}
   const ts = d => String((d&&d.meta&&d.meta.uppdaterad)||"");
-  if(lokal && inbad) return migrate(ts(lokal) >= ts(inbad) ? lokal : inbad);
-  if(lokal) return migrate(lokal);
-  if(inbad) return migrate(inbad);
+  try{
+    if(lokal && inbad) return migrate(ts(lokal) >= ts(inbad) ? lokal : inbad);
+    if(lokal) return migrate(lokal);
+    if(inbad) return migrate(inbad);
+  }catch(e){ console.error("Kunde inte ladda sparad data, startar tomt:", e); }
   return blank();
 }
 function save(){ db.meta.uppdaterad = new Date().toISOString().slice(0,10) + " " + new Date().toTimeString().slice(0,5); localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -536,18 +553,6 @@ function literStatus(l){
 /* ============================ Lösningsmix & förväntat resultat ============================ */
 const FASVIKT = {fore:1.0, akut:1.3, ater:0.7, egen:1.0};
 const MAX_LINDRING = 0.8;
-const STATUSAR = [["nej","Ej påbörjad"],["planerad","Planerad"],["pagaende","Pågående"],["klar","Klar"]];
-function statusNiva(v){
-  if(v===true) return 3;
-  if(typeof v==="number") return (v>=0 && v<=3) ? v : 0;
-  return {klar:3, pagaende:2, planerad:1, nej:0}[v] || 0;
-}
-function statusText(v){
-  if(v===true) return "klar";
-  if(typeof v==="number") return (STATUSAR[v]||STATUSAR[0])[0];
-  return STATUSAR.some(s=>s[0]===v) ? v : "nej";
-}
-function nivaAv(a, fas, i){ return statusNiva(a[fas] ? a[fas][i] : 0); }
 function losningsMix(s, gOverride, fokus){
   const a = db.atgard[s.id] || {};
   const egna = db.egna[s.id] || [];
@@ -567,7 +572,7 @@ function losningsMix(s, gOverride, fokus){
     const w = FASVIKT.egen;
     const lvl = statusNiva(e2.niva);
     maxSumma += 3*w;
-    rad.push({fas:"egen", i, lvl, vikt:w, bidrag:0, text:e2.text});
+    rad.push({fas:"egen", i, lvl, vikt:w, bidrag:0, text:(e2.text||"")});
   });
   rad.forEach(r=>{ r.bidrag = maxSumma>0 ? MAX_LINDRING*(r.lvl*r.vikt)/maxSumma : 0; });
   let m;
@@ -829,7 +834,7 @@ function fokusHtml(s){
     opts.push(`<option value="${fas}:${i}"${fk===fas+":"+i?" selected":""}>${ikon[fas]} ${namn[fas]}: ${esc(t)}</option>`);
   }));
   (db.egna[s.id]||[]).forEach((e2,i)=>{
-    const t = e2.text.length>60 ? e2.text.slice(0,60)+"…" : e2.text;
+    const t = (e2.text||"").length>60 ? e2.text.slice(0,60)+"…" : (e2.text||"");
     opts.push(`<option value="egen:${i}"${fk==="egen:"+i?" selected":""}>✏️ egen: ${esc(t)}</option>`);
   });
   return `<label>Välj lösning att utvärdera (resultat visas per krisintensitet 1–5):</label><select style="max-width:100%" onchange="sattFokus('${s.id}', this.value)">${opts.join("")}</select>`;
@@ -1114,7 +1119,7 @@ function renderAtgard(){
         <div class="check-item no-print"><input type="text" id="egen-${s.id}" placeholder="Ange en egen lösning…" style="flex:1"><button class="ghost small" onclick="laggTillEgen('${s.id}')">Lägg till</button></div>
         ${(db.egna[s.id]||[]).map((e2,i)=>{ const cur = statusText(e2.niva); return `<div class="check-item">
           <select class="niva" onchange="sattEgenNiva('${s.id}',${i},this.value)">${STATUSAR.map(([v,l])=>`<option value="${v}"${cur===v?" selected":""}>${l}</option>`).join("")}</select>
-          <span class="txt">${esc(e2.text)}</span>
+          <span class="txt">${esc(e2.text||"")}</span>
           <button class="ghost small no-print" onclick="taBortEgen('${s.id}',${i})" title="Ta bort">✕</button>
         </div>`; }).join("") || '<p class="hint">Inga egna lösningar än.</p>'}
       </div>
