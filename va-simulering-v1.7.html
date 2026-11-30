@@ -131,10 +131,10 @@ All data lagras endast lokalt i denna webbläsare (localStorage). Spara regelbun
 <script type="application/json" id="app-seed"></script>
 <script>
 "use strict";
-/* Versionsnummer – sitter även i FILNAMNET (va-simulering-v1.6.html). Bumpa BÅDA vid varje ny version
-   (nästa: va-simulering-v1.7.html + APP_VERSION = "v1.7") så får varje version en unik URL och
+/* Versionsnummer – sitter även i FILNAMNET (va-simulering-v1.7.html). Bumpa BÅDA vid varje ny version
+   (nästa: va-simulering-v1.8.html + APP_VERSION = "v1.8") så får varje version en unik URL och
    Chrome kan inte cacha en gammal fil. Sparade HTML-filer får alltid unika namn med klockslag. */
-const APP_VERSION = "v1.6";
+const APP_VERSION = "v1.7";
 /* ============================ SCENARIER ============================ */
 const GRAD_NAMN = ["1 · Lindrig","2 · Måttlig","3 · Allvarlig","4 · Svår","5 · Katastrofal"];
 
@@ -374,6 +374,42 @@ const LVA_OVNINGAR = [
  {namn:"Webbinarier om dricksvattenberedskap (för VA-aktörer: grundvattennivåer, ryktesspridning, ”Öva tillsammans!” m.m.)", url:"https://www.livsmedelsverket.se/om-oss/kurser-och-seminarier/webbinarier-om-dricksvattenberedskap/", not:"Inspelade webbinarier."},
  {namn:"Nyhet: ”Övning – en viktig del i beredskapsarbetet” (Beredskapsveckan, tema ”Öva!”)", url:"https://www.livsmedelsverket.se/foretagande-regler-kontroll/dricksvattenproduktion/nyheter-for-dricksvattenproducenter/ovning-en-viktig-del-i-beredskapsarbetet", not:"Intervju om scenariobanken och modul 7."}
 ];
+/* Återskapade övningsscenarier – sammanfattade från Livsmedelsverkets scenariobank
+   (Handbok i krisberedskap och civilt försvar inom dricksvatten 2024, Bilaga 2) och
+   digitala övningsbank. Originalen finns via länkarna i fliken Övningar. */
+const LVA_OVNINGAR_EGNA = [
+ {t:"Vinterstorm slår ut elen", scen:"sno",
+  text:"Ett kraftigt snöoväder drar in över kommunen. Träd faller över elledningar och flera vattenverk och pumpstationer blir strömlösa. Vägarna är avstängda och reservoarerna börjar tömmas. Hur hanterar ni det – och vilka samhällen drabbas först?",
+  fragor:["Vilka vattenverk/orter prioriteras först, och varför?","Hur länge räcker reservoarerna och reservkraften i respektive samhälle?","Hur informerar ni allmänheten när även mobilnäten är överbelastade?","Vilka kritiska abonnenter (vård, omsorg, djurhållning) måste säkras först?"]},
+ {t:"Långt strömavbrott – hela kommunen strömlös i 1–2 veckor", scen:"el",
+  text:"Ett regionalt elavbrott gör hela kommunen strömlös i upp till två veckor. Pumpar, reningsverk och styrsystem går på reservkraft. Hur håller ni igång VA-driften – och när måste nödvatten ut?",
+  fragor:["Hur mycket bränsle finns i el-tankarna och hur länge räcker det?","När går ni över till nödvattenutdelning – vilka platser?","Hur undviker ni bräddning av orenat avlopp från reningsverken?","Hur håller ni lägesbild till Länsstyrelsen utan normala kommunikationsvägar?"]},
+ {t:"Förorening av vattentäkten", scen:"foror",
+  text:"En tankbil välter nära ett vattenskyddsområde och diesel läcker ner mot en brunn. Alternativt upptäcks PFAS över gränsvärdet. Täkten måste kanske stängas. Vad gör ni direkt, och vad gör ni på längre sikt?",
+  fragor:["När stänger ni täkten och när utfärdas kokvattenrekommendation?","Finns alternativa täkter eller koppling till annat verk?","Hur provtar och kontrollerar ni kvaliteten innan återöppning?","Hur kommunicerar ni med allmänheten för att undvika förtroendekris?"]},
+ {t:"Dricksvattnet uppfyller inte gränsvärdena", scen:"foror",
+  text:"Rutinprover visar förhöjda halter (t.ex. PFAS i Åseda/Lenhovda över nya gränsvärdet 4 ng/L från 2026, eller mikrobiologisk påverkan). Kokvattenrekommendation övervägs.",
+  fragor:["Vem beslutar om kokvatten – och enligt vilka rutiner?","Hur försörjer ni vård, skolor och livsmedelsverksamheter med säkert vatten?","När kan reningsanläggningen (PFAS) vara på plats?","Vad skriver ni i informationen till allmänheten?"]},
+ {t:"Större vattenläcka i huvudledningen", scen:"ledning",
+  text:"En huvudledning brister i centrala Åseda. Trycket faller i stora zoner och det finns risk för inläckage av förorenat vatten. Gator översvämmas.",
+  fragor:["Hur lokaliserar och sektionerar ni brottet?","När behövs kokvattenrekommendation?","Hur ordnas nödvatten till berörda områden?","Hur skyddas brandvattenförsörjningen?"]},
+ {t:"Sabotage eller IT-angrepp mot VA-anläggningen", scen:"cyber",
+  text:"Styrsystemen för vattenverken beter sig konstigt – det kan vara sabotage eller ett IT-angrepp. Fjärrövervakningen slås ut och produktionen kan behöva sänkas.",
+  fragor:["Kopplar ni bort systemen från nätet och kör manuellt?","Vem kontaktas (MCF/CERT, krisledning, leverantörer)?","Hur sänker ni produktionen kontrollerat – vem prioriteras?","Hur återställer ni från rena backuper utan att få in skadlig kod igen?"]},
+ {t:"Skyfall och översvämning", scen:"skyfall",
+  text:"Extremt regn överbelastar avloppssystemet. Låglänta pumpstationer vid Alsterån/Norrsjön översvämmas och orenat avlopp riskerar att brädda ut.",
+  fragor:["Vilka anläggningar är mest sårbara vid översvämning?","Hur dokumenterar och anmäler ni bräddning till miljöförvaltningen?","Vilka badplatser/recipienter behöver provtas efteråt?","Hur klimatanpassar ni anläggningarna långsiktigt?"]},
+ {t:"Långvarig torka – grundvattnet tar slut", scen:"torka",
+  text:"Grundvattennivåerna har länge legat under normalt i Kronobergs län. En torr sommar gör att brunnar sinar – både kommunala och många enskilda på landsbygden.",
+  fragor:["När införs bevattningsförbud och vattenbesparing?","Hur försörjer ni hushåll med sinande brunnar?","Vilka täkter är mest sårbara – och vad är långsiktig lösning?","Hur samverkar ni med grannkommuner om reservvatten?"]},
+ {t:"Ingen kommunal vattenförsörjning på minst en vecka", scen:"el",
+  text:"Övning från Livsmedelsverkets övningskortlek: det kommunala ledningsnätet är utslaget i minst en vecka. Tankar med dricksvatten ställs ut – de täcker ett normalt hushållsbehov. Hur planerar ni utdelningen?",
+  fragor:["Var placeras utlämningsställen i respektive tätort?","Hur mycket vatten går åt per person och dygn (3–5 L dryck, 15–20 L hygien)?","Hur når ni sårbara grupper som inte kan hämta själva?","Hur återgår ni till normal drift – spolning och prover först?"]},
+ {t:"Personalbortfall i VA-organisationen", scen:"personal",
+  text:"Vid pandemi eller höjd beredskap faller flera nyckelpersoner i den lilla VA-enheten bort samtidigt. 8 vattenverk, 4 reningsverk och jour ska ändå skötas.",
+  fragor:["Vilka avtal med entreprenörer/grannkommuner aktiveras direkt?","Vilka uppgifter prioriteras (drift, larm, prover)?","Finns dokumenterade driftinstruktioner (SOP) för alla verk?","Hur skyddar ni personalen så verksamheten kan fortsätta?"]}
+];
+
 /* Koppling: Livsmedelsverkets scenariobank -> våra scenarier */
 const LVA_KOPPLING = [
  ["Vinterstorm / snöoväder slår ut elen", "sno"],
@@ -426,15 +462,19 @@ function migrate(d){
   Object.keys(d.atgard).forEach(sid=>{
     ["fore","akut","ater"].forEach(fas=>{
       const o = d.atgard[sid][fas];
-      if(o) Object.keys(o).forEach(k=>{ if(o[k]===true) o[k]=3; else if(o[k]===false) o[k]=0; });
+      if(o) Object.keys(o).forEach(k=>{ o[k] = statusText(o[k]); });
     });
   });
   if(typeof d.fokus!=="object"||!d.fokus) d.fokus = {};
   if(typeof d.egna!=="object"||!d.egna) d.egna = {};
+  Object.keys(d.egna).forEach(sid=>{
+    (Array.isArray(d.egna[sid])?d.egna[sid]:[]).forEach(e2=>{ if(e2 && typeof e2==="object" && "niva" in e2) e2.niva = statusText(e2.niva); });
+  });
   if(!Array.isArray(d.orter)) d.orter = ORTER_DEF.map(o=>Object.assign({},o));
   if(!Array.isArray(d.ovningar)) d.ovningar = [];
   if(typeof d.ui!=="object"||!d.ui) d.ui = {};
-  else d.orter = ORTER_DEF.map(def=>Object.assign({}, def, d.orter.find(x=>x.id===def.id)||{}));
+  if(d.ui.atgard==="alla") d.ui.atgard = "";
+  d.orter = ORTER_DEF.map(def=>Object.assign({}, def, (Array.isArray(d.orter)?d.orter:[]).find(x=>x.id===def.id)||{}));
   if(!SCENARIOS.some(s=>s.id===d.aktiv)) d.aktiv = b.aktiv;
   return d;
 }
@@ -496,12 +536,18 @@ function literStatus(l){
 /* ============================ Lösningsmix & förväntat resultat ============================ */
 const FASVIKT = {fore:1.0, akut:1.3, ater:0.7, egen:1.0};
 const MAX_LINDRING = 0.8;
-function nivaAv(a, fas, i){
-  let v = a[fas] ? a[fas][i] : 0;
-  if(v === true) v = 3;
-  v = parseInt(v,10);
-  return (v>=0 && v<=3) ? v : 0;
+const STATUSAR = [["nej","Ej påbörjad"],["planerad","Planerad"],["pagaende","Pågående"],["klar","Klar"]];
+function statusNiva(v){
+  if(v===true) return 3;
+  if(typeof v==="number") return (v>=0 && v<=3) ? v : 0;
+  return {klar:3, pagaende:2, planerad:1, nej:0}[v] || 0;
 }
+function statusText(v){
+  if(v===true) return "klar";
+  if(typeof v==="number") return (STATUSAR[v]||STATUSAR[0])[0];
+  return STATUSAR.some(s=>s[0]===v) ? v : "nej";
+}
+function nivaAv(a, fas, i){ return statusNiva(a[fas] ? a[fas][i] : 0); }
 function losningsMix(s, gOverride, fokus){
   const a = db.atgard[s.id] || {};
   const egna = db.egna[s.id] || [];
@@ -519,7 +565,7 @@ function losningsMix(s, gOverride, fokus){
   });
   egna.forEach((e2,i)=>{
     const w = FASVIKT.egen;
-    const lvl = Math.max(0, Math.min(3, parseInt(e2.niva,10)||0));
+    const lvl = statusNiva(e2.niva);
     maxSumma += 3*w;
     rad.push({fas:"egen", i, lvl, vikt:w, bidrag:0, text:e2.text});
   });
@@ -559,7 +605,7 @@ function mixHtml(s, mix){
     return `<tr${cur}><td><b>${g}</b> · ${GRAD_NAMN[g-1].split("·")[1].trim()}${g===g0?" (vald)":""}</td><td>${mx.b0.prod} % → <b>${Math.round(mx.e.prod)} %</b></td><td>${fmt(mx.b0.utan)} → <b>${fmt(mx.e.utan)}</b></td><td>${mx.b0.liter} → <b>${mx.e.liter}</b> L</td><td>${mx.b0.dagar} → <b>${mx.e.dagar}</b> d</td><td>${mx.b0.kost} → <b>${mx.e.kost}</b> Mkr</td></tr>`;
   }).join("");
   return `
-  <p class="hint" style="margin:10px 0 6px">Utvärderar: <b>${vad}</b>. Förväntad lindring vid vald krisintensitet: <b>${Math.round(100*mix.m)} %</b> (max ${Math.round(MAX_LINDRING*100)} %). Modell: varje lösning på nivå 1–3 bidrar efter fas (förebyggande ×${FASVIKT.fore}, akut ×${FASVIKT.akut}, återställning ×${FASVIKT.ater}, egen ×${FASVIKT.egen}).</p>
+  <p class="hint" style="margin:10px 0 6px">Utvärderar: <b>${vad}</b>. Förväntad lindring vid vald krisintensitet: <b>${Math.round(100*mix.m)} %</b> (max ${Math.round(MAX_LINDRING*100)} %). Modell: status per lösning – klar = full effekt, pågående = 2/3, planerad = 1/3 – viktat efter fas (förebyggande ×${FASVIKT.fore}, akut ×${FASVIKT.akut}, återställning ×${FASVIKT.ater}, egen ×${FASVIKT.egen}).</p>
   ${rad("Produktion", b.prod+" %", Math.round(e.prod)+" %", "")}
   ${rad("Utan vatten", fmt(b.utan)+" pers", fmt(e.utan)+" pers", "")}
   ${rad("Vatten per person", b.liter+" L", e.liter+" L", "/dygn")}
@@ -714,7 +760,7 @@ function sammanstallningText(s, b, g){
     "KONSEKVENSER:",
     ...(kon.length?kon.map(k=>"- "+k):["- Inga särskilda vid denna nivå"]),
     "",
-    "REKOMMENDERADE LÖSNINGAR (vald intensitet 0–3, totalt " + klara.poang + "/" + klara.maxPoang + " nivåpoäng):",
+    "REKOMMENDERADE LÖSNINGAR (status; " + klara.klar + "/" + klara.tot + " klara):",
     ...losningsRader(s),
     "",
     "FÖRVÄNTAT RESULTAT VID VALD KRISINTENSITET (utan → med, lindring " + Math.round(100*mix.m) + " %):",
@@ -742,7 +788,7 @@ function losningsRader(s){
   const a = db.atgard[s.id] || {};
   const rader = [];
   [["fore","Förebyggande"],["akut","Akut"],["ater","Återställning"]].forEach(([fas,namn])=>{
-    s.losn[fas].forEach((x,i)=>{ const lvl = nivaAv(a,fas,i); rader.push("[" + (lvl||" ") + "] (" + namn + ") " + x); });
+    s.losn[fas].forEach((x,i)=>{ const st = statusText(a[fas]?a[fas][i]:0); rader.push("[" + (st==="klar"?"x":" ") + "] (" + namn + ") " + x); });
   });
   return rader;
 }
@@ -800,7 +846,7 @@ function laggTillEgen(sid){
 function taBortEgen(sid, i){ (db.egna[sid]||[]).splice(i,1); save(); renderAtgard(); if(nu==="simulera") renderSim(); }
 function sattEgenNiva(sid, i, v){
   const arr = db.egna[sid]||[];
-  if(arr[i]){ arr[i].niva = Math.max(0, Math.min(3, parseInt(v,10)||0)); save(); renderAtgard(); if(nu==="simulera") renderSim(); }
+  if(arr[i]){ arr[i].niva = statusText(v); save(); renderAtgard(); if(nu==="simulera") renderSim(); }
 }
 
 /* ============================ Samhällen: förutsättningar & påverkan ============================ */
@@ -879,6 +925,18 @@ function renderOvningar(){
   <p class="hint">Länkar till övningar och övningsmaterial som Livsmedelsverket publicerat (kräver internet). Längst ner kan du logga egna övningar du gjort med denna simulering – sparas lokalt.</p>
   <div class="card"><h3 style="margin-top:0">Livsmedelsverkets övningsmaterial</h3>
     <ul class="tight">${LVA_OVNINGAR.map(o=>`<li><a href="${o.url}" target="_blank" rel="noopener">${esc(o.namn)}</a><br><span style="color:var(--muted);font-size:.88em">${esc(o.not)}</span></li>`).join("")}</ul>
+  </div>
+  <div class="card"><h3 style="margin-top:0">Övningsscenarier – återskapade i appen</h3>
+    <p class="hint">Scenarier och frågor sammanfattade/återskapade från Livsmedelsverkets scenariobank (Handboken 2024, Bilaga 2) och digitala övningsbank – originalen via länkarna ovan. Kör ett scenario i simuleringen och diskutera frågorna.</p>
+    ${LVA_OVNINGAR_EGNA.map((o,i)=>{ const s = SCENARIOS.find(x=>x.id===o.scen); return `<div class="card" style="border-left:4px solid var(--brand)">
+      <div class="row-flex" style="justify-content:space-between">
+        <b>Övning ${i+1}: ${esc(o.t)}</b>
+        <button class="ghost small no-print" onclick="sattAktiv('${o.scen}');show('simulera')">▶ Kör i simuleringen${s?" ("+s.ikon+" "+esc(s.namn)+")":""}</button>
+      </div>
+      <p style="margin:6px 0">${esc(o.text)}</p>
+      <b>Diskussionsfrågor:</b>
+      <ul class="tight">${o.fragor.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>
+    </div>`; }).join("")}
   </div>
   <div class="card"><h3 style="margin-top:0">Koppla scenariobank till simuleringen</h3>
     <p class="hint">Livsmedelsverkets färdiga scenarier (Bilaga 2 i handboken, övningsbanken, övningskortleken) – öppna motsvarande scenario i simuleringen:</p>
@@ -996,30 +1054,40 @@ function renderJamfor(){
 /* ============================ Åtgärder ============================ */
 function atgardKlara(s){
   const a = db.atgard[s.id] || {};
-  let tot=0, poang=0;
-  ["fore","akut","ater"].forEach(fas=>s.losn[fas].forEach((_,i)=>{ tot++; poang += nivaAv(a,fas,i); }));
-  (db.egna[s.id]||[]).forEach(e2=>{ tot++; poang += Math.max(0, Math.min(3, parseInt(e2.niva,10)||0)); });
-  return {tot, poang, maxPoang: tot*3};
+  let tot=0, klar=0;
+  ["fore","akut","ater"].forEach(fas=>s.losn[fas].forEach((_,i)=>{ tot++; if(nivaAv(a,fas,i)===3) klar++; }));
+  (db.egna[s.id]||[]).forEach(e2=>{ tot++; if(statusNiva(e2.niva)===3) klar++; });
+  return {tot, klar};
 }
 function kryssa(sid, fas, i, v){
   const a = db.atgard[sid] || (db.atgard[sid] = {fore:{}, akut:{}, ater:{}});
-  a[fas][i] = Math.max(0, Math.min(3, parseInt(v,10)||0));
+  a[fas][i] = statusText(v);
   save(); renderAtgard();
   if(nu==="simulera") renderSim();
 }
 function renderAtgard(){
-  const val = (db.ui && db.ui.atgard) || "alla";
-  const list = val==="alla" ? SCENARIOS : SCENARIOS.filter(s=>s.id===val);
-  let tot=0, poang=0, maxPoang=0;
-  SCENARIOS.forEach(s=>{ const k = atgardKlara(s); tot+=k.tot; poang+=k.poang; maxPoang+=k.maxPoang; });
-  const pct = maxPoang? Math.round(100*poang/maxPoang):0;
+  const val = (db.ui && db.ui.atgard) || "";
+  const vald = SCENARIOS.some(s=>s.id===val) ? val : "";
+  let tot=0, klar=0;
+  SCENARIOS.forEach(s=>{ const k = atgardKlara(s); tot+=k.tot; klar+=k.klar; });
+  const pct = tot? Math.round(100*klar/tot):0;
+  if(!vald){
+    el("view-atgard").innerHTML = `
+    <h2>Rekommenderade lösningar</h2>
+    <p class="hint">Klicka på ett scenario för att se och hantera dess lösningar. Totalt klara just nu: <b>${klar}/${tot}</b> (${pct} %). Status sparas lokalt.</p>
+    <div class="card"><div class="scen-grid no-print">
+      ${SCENARIOS.map(x=>`<button class="scen-btn" onclick="sattUi('atgard','${x.id}')"><span class="ikon">${x.ikon}</span><span><b>${esc(x.namn)}</b><small>${esc(x.kat)}</small></span></button>`).join("")}
+    </div></div>`;
+    return;
+  }
+  const list = SCENARIOS.filter(s=>s.id===vald);
   el("view-atgard").innerHTML = `
-  <h2>Rekommenderade lösningar – åtgärdslista</h2>
-  ${uiSelect("atgard","Visa lösningar för:")}
-  <p class="hint">Sätt <b>intensitet 0–3</b> per lösning (0 = ej vald, 1 = låg, 2 = medel, 3 = hög/genomförd). Sparas lokalt. I fliken Simulering visas då <b>förväntat resultat</b> av hela lösningsmixen (utan/med åtgärder), och varje lösning visar sitt eget bidrag. Använd t.ex. i övningar eller som underlag till händelseplanerna i VA‑beredskapsappen.</p>
+  <div class="no-print" style="margin-bottom:10px"><button class="ghost small" onclick="sattUi('atgard','')">← Till översikten (alla scenarier)</button></div>
+  <h2>Rekommenderade lösningar</h2>
+  <p class="hint">Status per lösning: <b>ej påbörjad / planerad / pågående / klar</b> (sparas lokalt). Totalt klara i alla scenarier: <b>${klar}/${tot}</b> (${pct} %). I Simulering (kort 3b) ger status förväntat resultat – ”klar” = full effekt.</p>
   <div class="card">
     <div class="row-flex" style="justify-content:space-between">
-      <b>Totalt: ${poang}/${maxPoang} nivåpoäng (${pct} % av full intensitet)</b>
+      <b>Totalt: ${klar}/${tot} lösningar klara (${pct} %)</b>
       <button class="ghost small no-print" onclick="window.print()">🖨️ Skriv ut</button>
     </div>
     <div class="progress"><i style="width:${pct}%"></i></div>
@@ -1027,43 +1095,33 @@ function renderAtgard(){
   ${list.map(s=>{
     const a = db.atgard[s.id] || {};
     const k = atgardKlara(s);
-    const pctS = k.maxPoang? Math.round(100*k.poang/k.maxPoang):0;
+    const pctS = k.tot? Math.round(100*k.klar/k.tot):0;
     return `<div class="card">
       <div class="row-flex" style="justify-content:space-between">
         <div><b>${s.ikon} ${esc(s.namn)}</b> <span class="chip info">${esc(s.kat)}</span></div>
-        <span>${k.poang}/${k.maxPoang} (${pctS} %)</span>
+        <span>${k.klar}/${k.tot} klara (${pctS} %)</span>
       </div>
       <div class="progress"><i style="width:${pctS}%"></i></div>
       <div class="grid three">
         ${[["fore","🛡️ Förebyggande"],["akut","🚨 Akut"],["ater","🔁 Återställning"]].map(([fas,namn])=>`
         <div class="kolumn ${fas}"><h4>${namn}</h4>
-          ${(()=>{ const mix = losningsMix(s); return s.losn[fas].map((x,i)=>{
-            const rad = mix.rad.find(r=>r.fas===fas && r.i===i);
-            const lvl = nivaAv(a,fas,i);
-            return `<div class="check-item">
-            <select class="niva" onchange="kryssa('${s.id}','${fas}',${i},this.value)" title="Intensitet 0–3">
-              <option value="0"${lvl===0?" selected":""}>0 · Ej vald</option>
-              <option value="1"${lvl===1?" selected":""}>1 · Låg</option>
-              <option value="2"${lvl===2?" selected":""}>2 · Medel</option>
-              <option value="3"${lvl===3?" selected":""}>3 · Hög</option>
-            </select>
-            <span class="txt">${esc(x)}${rad && rad.bidrag>0 ? ` <span class="chip info">−${Math.round(100*rad.bidrag)} % av utfallet</span>` : ""}</span>
-          </div>`; }).join(""); })()}
+          ${s.losn[fas].map((x,i)=>{ const cur = statusText(a[fas]?a[fas][i]:0); return `<div class="check-item">
+            <select class="niva" onchange="kryssa('${s.id}','${fas}',${i},this.value)">${STATUSAR.map(([v,l])=>`<option value="${v}"${cur===v?" selected":""}>${l}</option>`).join("")}</select>
+            <span class="txt">${esc(x)}</span>
+          </div>`; }).join("")}
         </div>`).join("")}
       <div class="kolumn egen"><h4>✏️ Egna lösningar (ange själv)</h4>
         <div class="check-item no-print"><input type="text" id="egen-${s.id}" placeholder="Ange en egen lösning…" style="flex:1"><button class="ghost small" onclick="laggTillEgen('${s.id}')">Lägg till</button></div>
-        ${(db.egna[s.id]||[]).map((e2,i)=>`<div class="check-item">
-          <select class="niva" onchange="sattEgenNiva('${s.id}',${i},this.value)">${[0,1,2,3].map(l=>`<option value="${l}"${(e2.niva||0)===l?" selected":""}>${l===0?"0 · Ej vald":l===1?"1 · Låg":l===2?"2 · Medel":"3 · Hög"}</option>`).join("")}</select>
+        ${(db.egna[s.id]||[]).map((e2,i)=>{ const cur = statusText(e2.niva); return `<div class="check-item">
+          <select class="niva" onchange="sattEgenNiva('${s.id}',${i},this.value)">${STATUSAR.map(([v,l])=>`<option value="${v}"${cur===v?" selected":""}>${l}</option>`).join("")}</select>
           <span class="txt">${esc(e2.text)}</span>
           <button class="ghost small no-print" onclick="taBortEgen('${s.id}',${i})" title="Ta bort">✕</button>
-        </div>`).join("") || '<p class="hint">Inga egna lösningar än.</p>'}
+        </div>`; }).join("") || '<p class="hint">Inga egna lösningar än.</p>'}
       </div>
       </div>
     </div>`;
   }).join("")}`;
 }
-
-/* ============================ Kommunfakta ============================ */
 function sparaFakta(){
   const f = db.fakta;
   ["befolkning","andelAnslutna","normalForbrukning","nodMin","nodMax","antalVerk","antalARV","avloppM3","avloppAbonnenter"].forEach(k=>{
@@ -1142,8 +1200,8 @@ function renderOm(){
       <li>Ställ in <b>allvarlighetsgrad 1–5</b> med reglaget – eller ändra <b>parametrarna själv</b> (produktion %, varaktighet, L/p/d, andel utan vatten %, kostnad, scenario-specifikt värde som reservkraftstimmar). Reglaget återställer till gradens värden.</li>
       <li>Gå till <b>Jämförelse</b> för att se alla tio scenarier sida vid sida – eller välj <b>ett scenario i taget</b> i dropdownen (samma i <b>Rekommenderade lösningar</b>).</li>
       <li>Under <b>Samhällen</b> anger du förutsättningar per samhälle (invånare, vattenverk, reservoar/vattentorn, reservkraft + bränsletank ”el-tank”). I Simulering visas då påverkan per samhälle i kort <b>3c</b>.</li>
-      <li>Fliken <b>Övningar</b> samlar Livsmedelsverkets publicerade övningsmaterial (digital övningsbank, handbokens scenariobank, modul 7, övningskortlek m.fl.), kopplar deras scenarier till våra tio – och har en lokal övningslogg.</li>
-      <li>I <b>Rekommenderade lösningar</b> sätter du intensitet 0–3 per lösning – och kan även <b>ange egna lösningar</b>.</li>
+      <li>Fliken <b>Övningar</b> samlar Livsmedelsverkets publicerade övningsmaterial (digital övningsbank, handbokens scenariobank, modul 7, övningskortlek m.fl.), kopplar deras scenarier till våra tio – övningsscenarierna är dessutom <b>återskapade i appen</b> med beskrivningar och diskussionsfrågor, och det finns en lokal övningslogg.</li>
+      <li>I <b>Rekommenderade lösningar</b> klickar du på ett scenario i taget (knappar) och sätter <b>status</b> per lösning: ej påbörjad / planerad / pågående / klar – du kan även <b>ange egna lösningar</b>.</li>
       <li>I kortet <b>”3b · Förväntat resultat av lösning”</b> väljer du en enskild lösning (eller hela mixen) och ser en <b>tabell med förväntat resultat per krisintensitet 1–5</b> – ”utan åtgärd → med lösning” för produktion, personer utan vatten, L/p/d, varaktighet och kostnad.</li>
       <li>Skriv ut eller kopiera <b>övningssammanställningen</b> och koppla den till rätt händelseplan (e1–e8) i <a href="https://github.com/ante131/Beredskapsprogram">VA‑beredskapsappen</a>.</li>
     </ol>
